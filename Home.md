@@ -51,7 +51,7 @@ AI Systems · Infrastructure · Computer Science 기반의 설계 및 구현 과
 - Database Design
 - Data Validation & Quality
 
-### [AI Systems](AI-Systems)
+### [AI Systems](AI-Systems.md)
 AI 모델의 설계, 학습, 평가, 배포까지의 전체 생명주기를 다룹니다.  
 모델 성능뿐 아니라 운영 관점의 시스템 통합까지 포함합니다.
 
