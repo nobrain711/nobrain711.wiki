@@ -139,7 +139,7 @@ d(x, x_i) = \sqrt{\sum_{j=1}^{n} (x_j - x_{ij})^2}
 $$
 * $x$: 예측하려는 데이터
 * $x_i$: 훈련 데이터
-* $n$: feature(특성) 개수
+* $n$: $feature$(특성) 개수
 * $d(x, x_i)$: 두 데이터 사이의 거리
 
 ###### 회귀 수식 (KNN Regression)
@@ -155,12 +155,12 @@ $$
 ---
 
 ##### 2.1.3.2 Linear Models
-
 입력과 출력 사이의 선형 관계를 가정하는 모델이다.
 
 ---
 
 ###### Linear Regression
+![Linear model](https://contenthub-static.grammarly.com/blog/wp-content/uploads/2024/09/156443-61046105blogvisuals-Linear-regression1.png)
 
 - 기본 선형 회귀 모델
 - 최소제곱법 기반
@@ -171,45 +171,18 @@ $$
 \hat{y} = Xw + b
 $$
 
-###### 가중치$(Weight)$와 절편$(Bias)$
+- $\hat{y}$ : 예측값
+- $X$ : 입력 데이터($feature$) $vector\ /metices$
+- $w$ : 가중치(각 $feature$의 영향력)
+- $b$ : 절편(입력이 $0$일 때의 기본 출력값)
+
+###### 가중치(Weight)와 절편(Bias)
 
 - $w$: 각 $feature$가 출력에 미치는 영향력 (기울기 역할)
-- $b$: 입력이 0일 때의 기본 출력값 (위치 조정 역할)
+- $b$: 입력이 $0$일 때의 기본 출력값 (위치 조정 역할)
 
-가중치는 모델의 기울기를 결정하고  
+가중치는 모델의 기울기를 결정하고
 절편은 모델의 위치를 결정한다.
-
-**손실 함수 $(Mean\ Squared\ Error)$**
-
-$$
-J(w, b) = \sum_{i=1}^{m} (y_i - (X_i w + b))^2
-$$
-
----
-
-###### Ridge ($L2$ 규제)
-
-- 가중치($w$) 제곱의 합을 규제
-- 분산 감소
-
-**손실 함수**
-
-$$
-J(w, b) = \sum_{i=1}^{m} (y_i - (X_i w + b))^2 + \lambda \sum_{j=1}^{n} w_j^2
-$$
-
----
-
-###### Lasso ($L1$ 규제)
-
-- 가중치($w$) 절댓값의 합을 규제
-- 변수 선택 효과
-
-**손실 함수**
-
-$$
-J(w, b) = \sum_{i=1}^{m} (y_i - (X_i w + b))^2 + \lambda \sum_{j=1}^{n} |w_j| 
-$$
 
 ---
 
@@ -217,36 +190,38 @@ $$
 
 - 해석이 용이
 - 계산 비용이 낮음
-- 선형 가정 존재
-
+- 선형 관계를 가정
 
 ---
-##### 2.1.3.3 Logistic Regression
 
-선형 모델 기반의 **이진 분류(Binary Classification)** 알고리즘이다.  
+##### 2.1.3.3 Logistic Regression
+![Logistic](https://itfeature.com/wp-content/uploads/2015/01/Logistic-Regression.jpg)
+선형 모델 기반의 이진 분류(Binary Classification) 알고리즘이다.  
 선형 결합 결과를 확률로 변환하여 분류를 수행한다.
 
 ---
 
 ###### 모델 수식
 
-선형 결합
-
 $$
 z = Xw + b
 $$
 
-- $X$: 입력 데이터 $vector$ $(feature\ vector)$ 
-- $w$: 가중치 $vector$ $(각 feature의\ 영향력)$
-- $b$: 절편 $(Bias)$
-- $z$: 선형 결합 값 $(Linear\ Combination)$
+- $z$ : 선형 결합 값(점수, score)
+- $X$ : 입력 데이터($feature$) $vector\ /행렬$
+- $w$ : 가중치 $vector$ 
+- $b$ : 절편$(Bias)$
 
-**입력 데이터를 하나의 점수(Score)로 변환하는 과정**
-  $$
-  z = w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b
-  $$
-각 $feature$의 가중치를 곱한 뒤에 그 값을 모두 더한 뒤에 절편을 더한 값이 선형 결합이다.
-선형 결합 값 $z$를 Sigmoid 함수에 통과시켜 0과 1 사이의 확률 값으로 변환한다.
+입력 데이터를 하나의 점수(Score)로 변환하는 과정이다.   
+전개하면 다음과 같다.
+
+$$
+z = w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b
+$$
+- $x_j$ : $j$번째 $feature$ 값
+- $w_j$ : $j$번째 $feature$의 가중치
+- $n$ : $feature$ 개수
+---
 
 ###### 확률 변환 (Sigmoid)
 
@@ -254,45 +229,23 @@ $$
 \hat{y} = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
-- $z$ : 선형 결합 값 $(Xw + b)$
-- $\sigma(z)$ : Sigmoid 함수
-- $\hat{y}$ : 클래스가 1일 확률
-
-선형 결합 값 $z$를 Sigmoid 함수에 통과시켜  
-출력을 0과 1 사이의 확률 값으로 변환한다.
-
-$Sigmoid$ 함수는 S자 형태의 곡선을 가지며,  
-입력이 클수록 1에 가까워지고  
-입력이 작을수록 0에 가까워진다.
+- $\sigma(z)$ : $sigmoid $함수
+- $\hat{y}$ : 클래스가 $1$일 확률($0$과 $1$ 사이 값) 
+선형 결합 값을 $0$과 $1$ 사이의 확률 값으로 변환한다.
 
 ---
 
 ###### 결정 기준 (Decision Rule)
 
 $$
-\hat{y} = \begin{cases} 1 & \text{if } \sigma(z) \ge 0.5 \\ 0 & \text{otherwise} \end{cases}
+\hat{y} =
+\begin{cases}
+1 & \text{if } \sigma(z) \ge 0.5 \\
+0 & \text{otherwise}    
+\end{cases}
 $$
 
-예측 확률이 0.5 이상이면 클래스 1,  
-그 미만이면 클래스 0으로 분류한다.
-
----
-
-###### 손실 함수 (Log Loss / Binary Cross Entropy)
-
-$$
-J(w,b) = -\sum_{i=1}^{m} \left[ y_i \log(\hat{y}_i) + (1-y_i)\log(1-\hat{y}_i) \right]
-$$
-
-- $y_i$ : 실제 값 (0 또는 1)
-- $\hat{y}_i$ : 예측 확률
-- 로그 기반 확률 손실 함수
-
-확률 예측이 실제 값과 크게 다를수록  
-손실 값이 크게 증가한다.  
-
-Logistic Regression에서는  
-MSE 대신 확률 모델에 적합한 로그 손실을 사용한다.
+- 예측 확률이 $0.5$ 이상이면 $1$, 미만이면 $0$으로 분류한다.
 
 ---
 
@@ -300,5 +253,4 @@ MSE 대신 확률 모델에 적합한 로그 손실을 사용한다.
 
 - 선형 Decision Boundary
 - 확률 해석 가능
-- Convex Optimization 문제
-- Gradient Descent 기반 학습
+- 선형 모델 기반 분류기
